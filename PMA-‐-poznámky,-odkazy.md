@@ -8,4 +8,5 @@ Postupy pro přístup k prvkům layoutu:
 **`private lateinit var binding: ActivityMainBinding`**
 - `ActivityMainBinding` je typ proměnné `binding`
 - Když se používá princip **view bindingu**, Android automaticky generuje třídu pro každý layout soubor.
+- V tomto případě Android vytvořil třídu ActivityMainBinding, která nám umožňuje snadno přistupovat k prvkům z layoutu activity_main.xml.
 - Tento řádek definuje proměnnou `binding`, která nám bude umožňovat jednoduše pracovat s prvky uživatelského rozhraní (layoutu). Proměnnou `binding` ale zatím neinicializujeme – řekneme, že ji inicializujeme (první přiřazení hodnoty) později, až budeme připraveni propojit kód s layoutem. 
