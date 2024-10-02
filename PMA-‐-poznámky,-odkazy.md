@@ -1,2 +1,11 @@
 
-### dfdsffd
+Postupy pro přístup k prvkům layoutu:
+- `findViewById`
+- `viewBinding`
+
+**`View binding`** je způsob, jak v Androidu jednoduše pracovat s prvky uživatelského rozhraní, aniž by bylo potřeba používat `findViewById`. Místo toho se automaticky generuje třída pro každý layout soubor, která obsahuje odkazy na všechny prvky v daném layoutu.
+
+**`private lateinit var binding: ActivityMainBinding`**
+- `ActivityMainBinding` je typ proměnné `binding`
+- Když se používá princip **view bindingu**, Android automaticky generuje třídu pro každý layout soubor.
+- Tento řádek definuje proměnnou `binding`, která nám bude umožňovat jednoduše pracovat s prvky uživatelského rozhraní (layoutu). Proměnnou `binding` ale zatím neinicializujeme – řekneme, že ji inicializujeme (první přiřazení hodnoty) později, až budeme připraveni propojit kód s layoutem. 
