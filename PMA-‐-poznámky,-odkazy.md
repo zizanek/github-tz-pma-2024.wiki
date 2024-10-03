@@ -1,5 +1,12 @@
+### Gradle
+- Gradle je nástroj pro automatizaci sestavení (build) projektů, který se v Android vývoji používá k sestavování aplikací. Umožňuje spravovat závislosti (knihovny, které aplikace používá), kompilovat kód, vytvářet APK balíčky, testovat aplikaci a spouštět různé úlohy (tasky), jako je například spuštění testů nebo optimalizace. 
+- V Android Studiu je `Gradle` klíčový pro správu projektu – umožňuje nastavit verzi SDK, definovat závislosti, rozlišit mezi vývojovými a produkčními buildy a zjednodušuje celý proces vývoje tím, že automatizuje mnohé úkoly, které by jinak musely být prováděny ručně.
 
-Postupy pro přístup k prvkům layoutu:
+
+
+
+
+### Postupy pro přístup k prvkům layoutu:
 - `findViewById`
 - `viewBinding`
 
@@ -10,3 +17,5 @@ Postupy pro přístup k prvkům layoutu:
 - Když se používá princip **view bindingu**, Android automaticky generuje třídu pro každý layout soubor.
 - V tomto případě Android vytvořil třídu ActivityMainBinding, která nám umožňuje snadno přistupovat k prvkům z layoutu activity_main.xml.
 - Tento řádek definuje proměnnou `binding`, která nám bude umožňovat jednoduše pracovat s prvky uživatelského rozhraní (layoutu). Proměnnou `binding` ale zatím neinicializujeme – řekneme, že ji inicializujeme (první přiřazení hodnoty) později, až budeme připraveni propojit kód s layoutem. 
+
+
