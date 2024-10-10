@@ -30,3 +30,4 @@
 - V Androidu je Intent objekt, který umožňuje aplikacím komunikovat mezi sebou nebo v rámci jedné aplikace. Slouží k vyjádření záměru provést nějakou akci, například spustit novou aktivitu, odeslat data nebo vyvolat interakci s jinou aplikací. Intenty mohou být explicitní, kdy cíl (např. konkrétní aktivita) je přesně definován, nebo implicitní, kdy se systém pokusí najít vhodnou aplikaci nebo komponentu, která je schopna provést požadovanou akci. Intenty také umožňují předávat data mezi aktivitami pomocí tzv. "extras", což jsou klíč-hodnota páry přenášené v objektu Intent.
 - https://www.geeksforgeeks.org/implicit-and-explicit-intents-in-android-with-examples/
 
+
