@@ -33,14 +33,16 @@ Výkon na starších zařízeních: I když Jetpack Compose optimalizuje přepo�
 
 - Column a Row
 - Box
+
 ```
-Box {`
-    `Text("V pozadí")`
-    `Button(onClick = { }) {`
-        `Text("Tlačítko v popředí")`
-    `}`
-`}
+Box {
+    Text("V pozadí")
+    Button(onClick = { }) {
+        Text("Tlačítko v popředí")
+    }
+}
 ```
+
 - Card
 - LazyColumn a LazyRow
 - Surface
