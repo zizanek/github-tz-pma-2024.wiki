@@ -33,6 +33,7 @@ Výkon na starších zařízeních: I když Jetpack Compose optimalizuje přepo�
 
 - Column a Row
 - Box
+  - Box je podobný FrameLayout v tradičním Androidu. Umožňuje vkládat prvky na sebe, přičemž každý následující prvek může překrývat předchozí.
 
 ```
 Box {
