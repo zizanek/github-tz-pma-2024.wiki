@@ -1,3 +1,7 @@
+### Video zdroje
+https://www.youtube.com/watch?v=0v5K4GvK4Gs&list=PLhB6F20C-jTNSqo4VJT1QFVNqTP9DrPA8
+https://www.youtube.com/watch?v=7BGJDvp7KnY
+
 ## Zakladní git příkazy
 - `git clone`
 - `git fetch`
