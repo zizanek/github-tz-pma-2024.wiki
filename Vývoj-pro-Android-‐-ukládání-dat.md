@@ -8,9 +8,15 @@ V Androidu existuje několik možností ukládání dat, které lze využít v z
 - Hodí se pro malé množství dat, jako jsou nastavení uživatele, stavy přepínačů apod.
 
 Internal Storage
+
 External Storage
+
 SQLite
+
 Room Database
+
 Content Providers
+
 DataStore
+
 Cloud-based storage
