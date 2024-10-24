@@ -1,13 +1,27 @@
-### Možnosti a principy ukládání dat pro Android aplikace
+## Možnosti a principy ukládání dat pro Android aplikace
 
 V Androidu existuje několik možností ukládání dat, které lze využít v závislosti na typu dat a požadavcích aplikace. Zde jsou nejběžnější způsoby ukládání dat:
 
-#### SharedPreferences
+### SharedPreferences
 - Ukládání jednoduchých klíč-hodnota párů, obvykle pro nastavení aplikace nebo uživatelské preference.
 - Data jsou uložena ve formátu XML a dostupná v rámci celé aplikace.
 - Hodí se pro malé množství dat, jako jsou nastavení uživatele, stavy přepínačů apod.
 
-##### základní kroky pro využití SharedPreferences
+#### Základní kroky pro využití SharedPreferences - příklad
+
+`**val sharedPref = getSharedPreferences("myPref", Context.MODE_PRIVATE)**`
+
+`**val editor = sharedPref.edit()**`
+
+`getSharedPreferences("myPref", Context.MODE_PRIVATE)`
+- Tato metoda slouží k získání instance SharedPreferences, což je úložiště klíč-hodnota používané k ukládání jednoduchých dat (např. textu, čísel nebo boolean hodnot) v Android aplikaci.
+
+
+
+
+
+
+
 
 
 Internal Storage
