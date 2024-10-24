@@ -11,10 +11,12 @@ V Androidu existuje několik možností ukládání dat, které lze využít v z
 
 **`val sharedPref = getSharedPreferences("myPref", Context.MODE_PRIVATE)`**
 
-`val editor = sharedPref.edit()`
+**`val editor = sharedPref.edit()`**
 
 `getSharedPreferences("myPref", Context.MODE_PRIVATE)`
-- Tato metoda slouží k získání instance SharedPreferences, což je úložiště klíč-hodnota používané k ukládání jednoduchých dat (např. textu, čísel nebo boolean hodnot) v Android aplikaci.
+- Tato metoda slouží k získání instance **SharedPreferences**, což je úložiště klíč-hodnota používané k ukládání jednoduchých dat (např. textu, čísel nebo boolean hodnot) v Android aplikaci.
+- "**myPref**": Tento parametr určuje jméno souboru (v tomto případě myPref), ve kterém budou uloženy data. V systému Android jsou data z **SharedPreferences** ukládána do souboru na úložišti aplikace.
+
 
 
 
