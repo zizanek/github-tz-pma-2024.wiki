@@ -23,8 +23,15 @@ V Androidu existuje několik možností ukládání dat, které lze využít v z
 - Tato metoda vytváří a vrací **SharedPreferences.Editor**, což je objekt, který umožňuje provádět změny v úložišti **SharedPreferences**. Pomocí tohoto editoru se mohou přidávat, upravovat nebo mazat data.
 - Například editor umožňuje ukládat hodnoty pomocí metod jako **`putString()`**, **`putInt()`**, **`putBoolean()`**, atd.
 - Po provedení změn je potřeba volat metodu **`apply()`** nebo **`commit()`**, aby se změny zapsaly do souboru. `apply()` provádí operaci asynchronně (na pozadí) a commit() synchronně (v hlavním vlákně).
-- 
 
+**Vysvětlení procesu:**
+
+1) Získání SharedPreferences
+- Nejprve aplikace získá přístup k souboru preferencí pomocí **getSharedPreferences()**. Pokud soubor s názvem "**myPref**" ještě neexistuje, systém ho automaticky vytvoří.
+2) Úprava dat:
+- Poté je vytvořen **Editor**, který slouží k úpravě dat v preferencích (například přidání nových klíč-hodnota párů nebo aktualizace stávajících hodnot).
+ 
+Tyto dva kroky jsou základem práce se **SharedPreferences** v Androidu, umožňují ukládání a načítání uživatelských dat mezi různými spuštěními aplikace.
 
 
 
