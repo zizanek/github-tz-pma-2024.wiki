@@ -134,13 +134,67 @@ interface NoteDao {
 }
 ```
 
-## 7) Databázová vrstva aplikace - 
+## 7) Databázová vrstva aplikace - Vytvoření DAO rozhraní pro kategorie (CategoryDao)
 ```
+package com.example.myapp014amynotehub
 
-```
-## 8) Databázová vrstva aplikace - 
-```
+import androidx.room.Dao
+import androidx.room.Insert
+import androidx.room.Query
+import androidx.room.Update
+import androidx.room.Delete
+import kotlinx.coroutines.flow.Flow
 
+@Dao
+interface CategoryDao {
+
+    // Vloží novou kategorii do databáze
+    @Insert
+    suspend fun insert(category: Category)
+
+    // Aktualizuje existující kategorii
+    @Update
+    suspend fun update(category: Category)
+
+    // Smaže zadanou kategorii
+    @Delete
+    suspend fun delete(category: Category)
+
+    // Načte všechny kategorie a vrátí je jako Flow
+    @Query("SELECT * FROM category_table ORDER BY name ASC")
+    fun getAllCategories(): Flow<List<Category>>
+}
+```
+## 8) Databázová vrstva aplikace - Vytvoření DAO rozhraní pro štítky (TagDao)
+```
+package com.example.myapp014amynotehub
+
+import androidx.room.Dao
+import androidx.room.Insert
+import androidx.room.Query
+import androidx.room.Update
+import androidx.room.Delete
+import kotlinx.coroutines.flow.Flow
+
+@Dao
+interface TagDao {
+
+    // Vloží nový štítek do databáze
+    @Insert
+    suspend fun insert(tag: Tag)
+
+    // Aktualizuje existující štítek
+    @Update
+    suspend fun update(tag: Tag)
+
+    // Smaže zadaný štítek
+    @Delete
+    suspend fun delete(tag: Tag)
+
+    // Načte všechny štítky a vrátí je jako Flow
+    @Query("SELECT * FROM tag_table ORDER BY name ASC")
+    fun getAllTags(): Flow<List<Tag>>
+}
 ```
 
 ## 9) Databázová vrstva aplikace - 
