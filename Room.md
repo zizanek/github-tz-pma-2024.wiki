@@ -82,3 +82,26 @@ data class Tag(
 )
 ```
 
+
+## 5) Databázová vrstva aplikace - Vytvoření křížové tabulky mezi poznámkami a štítky
+
+`NoteTagCrossRef.kt`
+```
+package com.example.myapp014amynotehub
+
+import androidx.room.Entity
+
+@Entity(primaryKeys = ["noteId", "tagId"])
+
+data class NoteTagCrossRef(
+    val noteId: Int,  // ID poznámky
+    val tagId: Int    // ID štítku
+)
+```
+## 6) Databázová vrstva aplikace - 
+## 7) Databázová vrstva aplikace - 
+## 8) Databázová vrstva aplikace - 
+## 9) Databázová vrstva aplikace - 
+## 10) Databázová vrstva aplikace - 
+## 11) Databázová vrstva aplikace - 
+## 12) Databázová vrstva aplikace - 
