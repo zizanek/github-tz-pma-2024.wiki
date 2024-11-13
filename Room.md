@@ -85,6 +85,8 @@ data class Tag(
 
 ## 5) Databázová vrstva aplikace - Vytvoření křížové tabulky mezi poznámkami a štítky
 
+Tímto způsobem můžeme každé poznámce přiřadit více štítků a každý štítek může být připojen k více poznámkám, což vytváří mnoho-na-mnoho (**m:n**) vztah mezi poznámkami a štítky.
+
 `NoteTagCrossRef.kt`
 ```
 package com.example.myapp014amynotehub
@@ -98,10 +100,65 @@ data class NoteTagCrossRef(
     val tagId: Int    // ID štítku
 )
 ```
-## 6) Databázová vrstva aplikace - 
+## 6) Databázová vrstva aplikace - Vytvoření DAO rozhraní pro poznámky (`NoteDao.kt`) - interface
+Vytvoření prvního DAO (Data Access Object) rozhraní, které nám umožní manipulaci s daty v tabulce Note.
+```
+package com.example.myapp014amynotehub
+
+import androidx.room.Dao
+import androidx.room.Delete
+import androidx.room.Insert
+import androidx.room.Query
+import androidx.room.Update
+import kotlinx.coroutines.flow.Flow
+
+@Dao
+interface NoteDao {
+
+    // Vloží novou poznámku do databáze
+    @Insert
+    suspend fun insert(note: Note)
+
+    // Aktualizuje existující poznámku
+    @Update
+    suspend fun update(note: Note)
+
+    // Smaže zadanou poznámku
+    @Delete
+    suspend fun delete(note: Note)
+
+    // Načte všechny poznámky a vrátí je jako Flow, které umožňuje pozorování změn
+    @Query("SELECT * FROM note_table ORDER BY id DESC")
+    fun getAllNotes(): Flow<List<Note>>
+
+}
+```
+
 ## 7) Databázová vrstva aplikace - 
+```
+
+```
 ## 8) Databázová vrstva aplikace - 
+```
+
+```
+
 ## 9) Databázová vrstva aplikace - 
+```
+
+```
+
 ## 10) Databázová vrstva aplikace - 
+```
+
+```
+
 ## 11) Databázová vrstva aplikace - 
+```
+
+```
+
 ## 12) Databázová vrstva aplikace - 
+```
+
+```
