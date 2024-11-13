@@ -1,6 +1,6 @@
 Room DB postup
 
-1) Databázová vrstva aplikace
+## 1) Databázová vrstva aplikace
 https://developer.android.com/training/data-storage/room#kts
 https://developer.android.com/build/migrate-to-ksp#add-ksp
 
