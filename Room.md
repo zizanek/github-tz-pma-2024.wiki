@@ -479,7 +479,7 @@ class MainActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         // Inicializace databáze
-       ** database = NoteHubDatabaseInstance.getDatabase(this)**
+       **database = NoteHubDatabaseInstance.getDatabase(this)**
 
         // Inicializace RecyclerView
         binding.recyclerView.layoutManager = LinearLayoutManager(this)
