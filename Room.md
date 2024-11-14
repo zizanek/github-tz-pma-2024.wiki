@@ -295,21 +295,50 @@ object NoteHubDatabaseInstance {
 `Room.databaseBuilder`: Vytváří instanci databáze pomocí názvu "notehub_database". Tento název je identifikátorem databáze v zařízení.
 
 
-## 12) Databázová vrstva aplikace - 
+## 13) Vytvoření Layoutu - Layout pro seznam poznámek activity_main.xml
+```
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- RecyclerView pro seznam poznámek -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="16dp" />
+
+    <!-- FAB pro přidání nové poznámky -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fab_add_note"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_alignParentEnd="true"
+        android:layout_margin="16dp"
+        android:contentDescription="Přidat poznámku"
+        android:src="@drawable/ic_add"
+        app:backgroundTint="@color/primaryColor"
+        app:tint="@color/white" />
+</RelativeLayout>
+```
+`colors.xml`
+```
+<color name="primaryColor">#6200EE</color>
+<color name="secondaryColor">#03DAC5</color>
+<color name="cardBackgroundColor">#FFFFFF</color>
+<color name="primaryTextColor">#000000</color>
+<color name="secondaryTextColor">#757575</color>
+```
+
+## 14) Vytvoření Layoutu - 
 ```
 
 ```
 
-## 13) Databázová vrstva aplikace - 
+## 15) Vytvoření Layoutu - 
 ```
 
 ```
-## 14) Databázová vrstva aplikace - 
-```
-
-```
-## 15) Databázová vrstva aplikace - 
-```
-
-```
-
