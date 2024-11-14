@@ -449,23 +449,154 @@ class MainActivity : AppCompatActivity() {
 
 }
 ```
-## 17) Vytvoření Layoutu - 
-```
+## 16)  Vytvoření instance databáze v MainActivity a naplnění DB sample daty
 
 ```
-## 18) Vytvoření Layoutu - 
+package com.example.myapp014amynotehub
+
+import android.os.Bundle
+import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.myapp014amynotehub.databinding.ActivityMainBinding
+import kotlinx.coroutines.launch
+
+class MainActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityMainBinding
+    private lateinit var noteAdapter: NoteAdapter
+    private lateinit var database: NoteHubDatabase
+
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+
+        binding = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+
+        // Inicializace databáze
+        database = NoteHubDatabaseInstance.getDatabase(this)
+
+        // Inicializace RecyclerView
+        binding.recyclerView.layoutManager = LinearLayoutManager(this)
+        //noteAdapter = NoteAdapter(getSampleNotes())
+
+        noteAdapter = NoteAdapter(emptyList()) // Inicializace s prázdným seznamem
+        binding.recyclerView.adapter = noteAdapter
+
+        // Vložení testovacích dat
+        insertSampleNotes()
+
+        // Načtení poznámek z databáze
+        loadNotes()
+    }
+
+    private fun loadNotes() {
+        lifecycleScope.launch {
+            database.noteDao().getAllNotes().collect { notes ->
+                noteAdapter = NoteAdapter(notes)
+                binding.recyclerView.adapter = noteAdapter
+            }
+        }
+    }
+
+    private fun insertSampleNotes() {
+        lifecycleScope.launch {
+            val sampleNotes = listOf(
+                Note(title = "Vzorek 1", content = "Obsah první testovací poznámky"),
+                Note(title = "Vzorek 2", content = "Obsah druhé testovací poznámky"),
+                Note(title = "Vzorek 3", content = "Obsah třetí testovací poznámky")
+            )
+            sampleNotes.forEach { database.noteDao().insert(it) }
+        }
+    }
+
+    /*private fun getSampleNotes(): List<Note> {
+        // Testovací seznam poznámek
+        return listOf(
+            Note(title = "Poznámka 1", content = "Obsah první poznámky"),
+            Note(title = "Poznámka 2", content = "Obsah druhé poznámky"),
+            Note(title = "Poznámka 3", content = "Obsah třetí poznámky")
+        )
+    }*/
+
+
+}
 ```
+## 17) Nastavení onClick Listeneru na FAB v MainActivity 
+```
+binding.fabAddNote.setOnClickListener {
+    showAddNoteDialog()
+}
+```
+## 18) Vytvoření funkce `showAddNoteDialog`
+
+Nejprve vytvoříme layoutový soubor `dialog_add_note.xml` ve složce res/layout
 
 ```
-## 19) Vytvoření Layoutu - 
+<?xml version="1.0" encoding="utf-8"?>
+
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <EditText
+        android:id="@+id/editTextTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Název poznámky" />
+
+    <EditText
+        android:id="@+id/editTextContent"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Obsah poznámky"
+        android:layout_marginTop="8dp" />
+</LinearLayout>
+```
+A do MainActivity přidáme metodu showAddNoteDialog, která vytvoří a zobrazí tento dialog:
+
+```
+private fun showAddNoteDialog() {
+    val dialogView = layoutInflater.inflate(R.layout.dialog_add_note, null)
+    val titleEditText = dialogView.findViewById<EditText>(R.id.editTextTitle)
+    val contentEditText = dialogView.findViewById<EditText>(R.id.editTextContent)
+
+    val dialog = AlertDialog.Builder(this)
+        .setTitle("Přidat poznámku")
+        .setView(dialogView)
+        .setPositiveButton("Přidat") { _, _ ->
+            val title = titleEditText.text.toString()
+            val content = contentEditText.text.toString()
+            addNoteToDatabase(title, content)
+        }
+        .setNegativeButton("Zrušit", null)
+        .create()
+
+    dialog.show()
+}
 ```
 
+
+
+## 19) Vytvoření funkce `addNoteToDatabase` v `MainActivity.kt`
+```
+private fun addNoteToDatabase(title: String, content: String) {
+    lifecycleScope.launch {
+        val newNote = Note(title = title, content = content)
+        database.noteDao().insert(newNote)  // Vloží poznámku do databáze
+        loadNotes()  // Aktualizuje seznam poznámek
+    }
+}
 ```
 ## 20) Vytvoření Layoutu - 
-```
-
-```
-## 21) Vytvoření Layoutu - 
 ```
 
 ```
