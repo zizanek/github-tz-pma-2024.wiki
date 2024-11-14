@@ -16,7 +16,9 @@ setContentView(binding.root)
 ```
 
 ## 1) Databázová vrstva aplikace - gradle soubory
+
 https://developer.android.com/training/data-storage/room#kts
+
 https://developer.android.com/build/migrate-to-ksp#add-ksp
 
 First, declare the KSP plugin in your top level build.gradle.kts file. 
