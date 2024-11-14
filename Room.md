@@ -479,7 +479,7 @@ class MainActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         // Inicializace databáze
-       **database = NoteHubDatabaseInstance.getDatabase(this)**
+       database = NoteHubDatabaseInstance.getDatabase(this)
 
         // Inicializace RecyclerView
         binding.recyclerView.layoutManager = LinearLayoutManager(this)
@@ -596,7 +596,44 @@ private fun addNoteToDatabase(title: String, content: String) {
     }
 }
 ```
-## 20) Vytvoření Layoutu - 
+## 20) Úprava layoutu `dialog_add_note.xml` pro přidání kategorií a štítků
+
+Do souboru `dialog_add_note.xml` přidáme
+
+```
+<!-- Spinner pro výběr jedné kategorie -->
+    <Spinner
+        android:id="@+id/spinnerCategory"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp" />
+
+    <!-- EditText pro zobrazení a spuštění MultiChoice dialogu pro štítky -->
+    <EditText
+        android:id="@+id/editTextTags"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Vyberte štítky"
+        android:focusable="false"
+        android:layout_marginTop="8dp" />
+```
+
+## 21) Vytvoření Layoutu - 
+```
+
+```
+
+## 22) Vytvoření Layoutu - 
+```
+
+```
+
+## 23) Vytvoření Layoutu - 
+```
+
+```
+
+## 24) Vytvoření Layoutu - 
 ```
 
 ```
