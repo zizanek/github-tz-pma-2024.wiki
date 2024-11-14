@@ -688,7 +688,48 @@ private fun insertDefaultCategories() {
     }
 ```
 
-## 23) Vytvoření Layoutu - 
+## 23) Funckionalita pro mazání poznámek  
+V `NoteDao.kt` je nutné mít funkci pro odstranění poznámek, což máme. Ale raději se přesvědčíme.
+Tato metoda využívá anotaci `@Delete`, která automaticky odstraní záznam z databáze na základě objektu `Note`, který jí předáme.
+
+### Přidání metody pro mazání poznámky v `MainActivity.kt`
+Přidáme metodu `deleteNote` do `MainActivity`, která zavolá metodu `delete` z `NoteDao` a odstraní vybranou poznámku. Pro jednoduchost použijeme kontextovou nabídku nebo dialog pro potvrzení, aby uživatel omylem nesmazal poznámku.
+Tato funkce používá `lifecycleScope` pro spuštění korutiny, protože mazání dat je asynchronní operace.
+```
+private fun deleteNote(note: Note) {
+    lifecycleScope.launch {
+        database.noteDao().delete(note)  // Smazání poznámky z databáze
+        loadNotes()  // Aktualizace seznamu poznámek
+    }
+}
+```
+### Úprava layoutu položky poznámky (`item_note.xml`)
+Přidáme ikonky pro **editaci** a **mazání** poznámek
+```
+<LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+            <!-- Ikonka pro editaci -->
+            <ImageView
+                android:id="@+id/icon_edit"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:padding="8dp"
+                android:src="@drawable/baseline_edit_24"
+                android:contentDescription="Upravit poznámku" />
+    
+            <!-- Ikonka pro mazání -->
+            <ImageView
+                android:id="@+id/icon_delete"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:padding="8dp"
+                android:src="@drawable/baseline_delete_outline_24"
+                android:contentDescription="Smazat poznámku" />
+        </LinearLayout>
+```
+### Nastavení **onClick listenerů** na ikonky v `NoteAdapter.kt`
 ```
 
 ```
