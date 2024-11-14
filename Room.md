@@ -1,5 +1,20 @@
 Room DB postup
 
+## 0) příprava pro viewBinding
+```
+buildFeatures {
+        viewBinding = true
+    }
+```
+
+```
+private lateinit var binding: ActivityMainBinding
+
+binding = ActivityMainBinding.inflate(layoutInflater)
+setContentView(binding.root)
+
+```
+
 ## 1) Databázová vrstva aplikace - gradle soubory
 https://developer.android.com/training/data-storage/room#kts
 https://developer.android.com/build/migrate-to-ksp#add-ksp
