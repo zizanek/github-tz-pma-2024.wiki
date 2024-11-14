@@ -561,7 +561,7 @@ Nejprve vytvoříme layoutový soubor `dialog_add_note.xml` ve složce res/layou
         android:layout_marginTop="8dp" />
 </LinearLayout>
 ```
-A do MainActivity přidáme metodu showAddNoteDialog, která vytvoří a zobrazí tento dialog:
+A do MainActivity přidáme metodu `showAddNoteDialog`, která vytvoří a zobrazí tento dialog:
 
 ```
 private fun showAddNoteDialog() {
@@ -601,12 +601,28 @@ private fun addNoteToDatabase(title: String, content: String) {
 Do souboru `dialog_add_note.xml` přidáme
 
 ```
-<!-- Spinner pro výběr jedné kategorie -->
+    <!-- Label pro kategorii -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Kategorie"
+        android:textStyle="bold"
+        android:layout_marginTop="16dp" />
+
+    <!-- Spinner pro výběr jedné kategorie -->
     <Spinner
         android:id="@+id/spinnerCategory"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp" />
+
+    <!-- Label pro štítky -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Štítky"
+        android:textStyle="bold"
+        android:layout_marginTop="16dp" />
 
     <!-- EditText pro zobrazení a spuštění MultiChoice dialogu pro štítky -->
     <EditText
@@ -618,14 +634,58 @@ Do souboru `dialog_add_note.xml` přidáme
         android:layout_marginTop="8dp" />
 ```
 
-## 21) Vytvoření Layoutu - 
+## 21) Nastavení Spinneru a MultiChoice dialogu pro výběr štítků pomocí metody `showAddNoteDialog`
+
+Upravíme existující metodu `showAddNoteDialog`
+- Přidáme Naplnnění **Spinneru kategoriemi** načtenými z databáze.
+- Otevře **MultiChoice dialog** pro výběr více štítků po kliknutí na `editTextTags`.
+
+**TO-DO**
 ```
 
 ```
 
-## 22) Vytvoření Layoutu - 
+## 22) Funkce pro vložení výchozích hodnot do kategorií a štítků 
+V `MainActivity.kt` vytvoříme dvě funkce, `insertDefaultCategories` a `insertDefaultTags`, které zkontrolují, zda jsou tabulky `Category` a `Tag` prázdné, a pokud ano, vloží do nich výchozí hodnoty.
+
+Do metody `onCreate` přidáme
+```
+ // Vložení výchozích kategorií a štítků do databáze
+        insertDefaultCategories()
+        insertDefaultTags()
 ```
 
+a dále vložíme dvě nové metody
+
+```
+private fun insertDefaultCategories() {
+        lifecycleScope.launch {
+            val existingCategories = database.categoryDao().getAllCategories().first()  // Použití first() pro získání seznamu
+            if (existingCategories.isEmpty()) {
+                val defaultCategories = listOf(
+                    Category(name = "Práce"),
+                    Category(name = "Osobní"),
+                    Category(name = "Nápady")
+                )
+                defaultCategories.forEach { database.categoryDao().insert(it) }
+            }
+        }
+    }
+
+    private fun insertDefaultTags() {
+        lifecycleScope.launch {
+            val existingTags = database.tagDao().getAllTags().first()  // Použití first() pro získání seznamu
+            if (existingTags.isEmpty()) {
+                val defaultTags = listOf(
+                    Tag(name = "Důležité"),
+                    Tag(name = "Rychlé úkoly"),
+                    Tag(name = "Projekt"),
+                    Tag(name = "Nápad")
+                )
+                defaultTags.forEach { database.tagDao().insert(it) }
+            }
+        }
+    }
 ```
 
 ## 23) Vytvoření Layoutu - 
