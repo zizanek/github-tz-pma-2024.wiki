@@ -729,9 +729,98 @@ Přidáme ikonky pro **editaci** a **mazání** poznámek
                 android:contentDescription="Smazat poznámku" />
         </LinearLayout>
 ```
-### Nastavení **onClick listenerů** na ikonky v `NoteAdapter.kt`
-```
+### Nastavení `NoteAdapter` pro mazání poznámky
+V `NoteAdapter` přidáme `OnClickListener` na ikonu pro mazání. Přidáme také metodu `onDeleteClick` jako parametr adapteru, abychom mohli přímo volat smazání poznámky z MainActivity.
 
+Kompletní nový kód.
+
+```
+class NoteAdapter(
+    private val notes: List<Note>,
+    private val onDeleteClick: (Note) -> Unit  // Funkce pro mazání poznámky
+) : RecyclerView.Adapter<NoteAdapter.NoteViewHolder>() {
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): NoteViewHolder {
+        val binding = ItemNoteBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+        return NoteViewHolder(binding)
+    }
+
+    override fun getItemCount() = notes.size
+
+    override fun onBindViewHolder(holder: NoteViewHolder, position: Int) {
+        val note = notes[position]
+        holder.bind(note)
+    }
+
+    inner class NoteViewHolder(private val binding: ItemNoteBinding) : RecyclerView.ViewHolder(binding.root) {
+
+        fun bind(note: Note) {
+            binding.noteTitle.text = note.title
+            binding.noteContentPreview.text = note.content
+
+            // Kliknutí na ikonu pro mazání
+            binding.iconDelete.setOnClickListener {
+                AlertDialog.Builder(itemView.context)
+                    .setTitle("Smazat poznámku")
+                    .setMessage("Opravdu chcete tuto poznámku smazat?")
+                    .setPositiveButton("Ano") { _, _ ->
+                        onDeleteClick(note)  // Vyvolání funkce pro mazání poznámky
+                    }
+                    .setNegativeButton("Ne", null)
+                    .show()
+            }
+        }
+    }
+}
+```
+### Úprava metody `loadNotes()` v `MainActivity`
+
+```
+private fun loadNotes() {
+    lifecycleScope.launch {
+        database.noteDao().getAllNotes().collect { notes ->
+            noteAdapter = NoteAdapter(notes, onDeleteClick = { note ->
+                deleteNote(note)
+            })
+            binding.recyclerView.adapter = noteAdapter
+        }
+    }
+}
+
+```
+### Úprava metody `onCreate`
+```
+override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+
+        binding = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+
+        // Inicializace databáze
+        database = NoteHubDatabaseInstance.getDatabase(this)
+
+        // Vložení výchozích kategorií a štítků do databáze
+        insertDefaultCategories()
+        insertDefaultTags()
+
+        // Inicializace RecyclerView
+        binding.recyclerView.layoutManager = LinearLayoutManager(this)
+        //noteAdapter = NoteAdapter(getSampleNotes())
+
+        //noteAdapter = NoteAdapter(emptyList()) // Inicializace s prázdným seznamem
+        //binding.recyclerView.adapter = noteAdapter
+
+        // Vložení testovacích dat
+        //insertSampleNotes()
+
+        // Načtení poznámek z databáze
+        loadNotes()
+
+        binding.fabAddNote.setOnClickListener {
+            showAddNoteDialog()
+        }
+    }
 ```
 
 ## 24) Vytvoření Layoutu - 
