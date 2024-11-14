@@ -295,7 +295,7 @@ object NoteHubDatabaseInstance {
 `Room.databaseBuilder`: Vytváří instanci databáze pomocí názvu "notehub_database". Tento název je identifikátorem databáze v zařízení.
 
 
-## 13) Vytvoření Layoutu - Layout pro seznam poznámek activity_main.xml
+## 12) Vytvoření Layoutu - Layout pro seznam poznámek activity_main.xml
 ```
 <RelativeLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
@@ -333,12 +333,139 @@ object NoteHubDatabaseInstance {
 <color name="secondaryTextColor">#757575</color>
 ```
 
-## 14) Vytvoření Layoutu - 
+## 13) Vytvoření Layoutu - vytvoříme **CardView** pro jednotlivé položky v seznamu (`item_note.xml`)
+```
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginVertical="8dp"
+    android:padding="16dp"
+    app:cardElevation="4dp"
+    app:cardBackgroundColor="@color/cardBackgroundColor">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/note_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Název Poznámky"
+            android:textColor="@color/primaryTextColor"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/note_content_preview"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Úryvek obsahu poznámky"
+            android:maxLines="2"
+            android:ellipsize="end"
+            android:textColor="@color/secondaryTextColor"
+            android:textSize="14sp"
+            android:layout_marginTop="4dp" />
+
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>
+```
+
+## 14) Vytvoření Adapteru pro RecyclerView (`NoteAdapter.kt`)
+Implementujeme **RecyclerView Adapter**, který zobrazí seznam poznámek pomocí item_note.xml a naplníme seznam poznámkami z databáze.
+Tento adapter bude řídit, jak se data z databáze zobrazí v **RecyclerView**.
+ 
+```
+package com.example.myapp014amynotehub
+
+import android.view.LayoutInflater
+import android.view.ViewGroup
+import androidx.recyclerview.widget.RecyclerView
+import com.example.myapp014amynotehub.databinding.ItemNoteBinding
+
+class NoteAdapter(private val notes: List<Note>) : RecyclerView.Adapter<NoteAdapter.NoteViewHolder>() {
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): NoteViewHolder {
+        val binding = ItemNoteBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+        return NoteViewHolder(binding)
+    }
+
+    override fun getItemCount() = notes.size
+
+    override fun onBindViewHolder(holder: NoteViewHolder, position: Int) {
+        val note = notes[position]
+        holder.bind(note)
+    }
+
+    class NoteViewHolder(private val binding: ItemNoteBinding) : RecyclerView.ViewHolder(binding.root) {
+        fun bind(note: Note) {
+            binding.noteTitle.text = note.title
+            binding.noteContentPreview.text = note.content
+        }
+    }
+}
+```
+## 15) Nastavení RecyclerView v MainActivity
+```
+package com.example.myapp014amynotehub
+
+import android.os.Bundle
+import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.myapp014amynotehub.databinding.ActivityMainBinding
+
+class MainActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityMainBinding
+    private lateinit var noteAdapter: NoteAdapter
+
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+
+
+        binding = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+
+        // Inicializace RecyclerView
+        binding.recyclerView.layoutManager = LinearLayoutManager(this)
+        noteAdapter = NoteAdapter(getSampleNotes())
+        binding.recyclerView.adapter = noteAdapter
+    }
+
+    private fun getSampleNotes(): List<Note> {
+        // Testovací seznam poznámek
+        return listOf(
+            Note(title = "Poznámka 1", content = "Obsah první poznámky"),
+            Note(title = "Poznámka 2", content = "Obsah druhé poznámky"),
+            Note(title = "Poznámka 3", content = "Obsah třetí poznámky")
+        )
+    }
+
+}
+```
+## 17) Vytvoření Layoutu - 
 ```
 
 ```
+## 18) Vytvoření Layoutu - 
+```
 
-## 15) Vytvoření Layoutu - 
+```
+## 19) Vytvoření Layoutu - 
+```
+
+```
+## 20) Vytvoření Layoutu - 
+```
+
+```
+## 21) Vytvoření Layoutu - 
 ```
 
 ```
