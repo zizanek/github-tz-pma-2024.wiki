@@ -93,7 +93,7 @@ package com.example.myapp014amynotehub
 
 import androidx.room.Entity
 
-@Entity(primaryKeys = ["noteId", "tagId"])
+@Entity(tableName = "note_tag_cross_ref", primaryKeys = ["noteId", "tagId"])
 
 data class NoteTagCrossRef(
     val noteId: Int,  // ID poznámky
@@ -266,3 +266,17 @@ abstract class NoteHubDatabase : RoomDatabase() {
 ```
 
 ```
+
+## 13) Databázová vrstva aplikace - 
+```
+
+```
+## 14) Databázová vrstva aplikace - 
+```
+
+```
+## 15) Databázová vrstva aplikace - 
+```
+
+```
+
