@@ -852,8 +852,10 @@ binding.iconEdit.setOnClickListener {
   onEditClick(note)  // Vyvolání funkce pro editaci poznámky
 }
 ```
+- V `NoteAdapter` se při kliknutí na ikonku editace zavolá metoda `onEditClick` s příslušnou poznámkou. Tato poznámka `(note)` je specifická pro danou položku v seznamu.
+- Každá položka v seznamu má svůj vlastní objekt `Note` z pole `notes`. Když uživatel klikne na ikonku editace, tento objekt se předá jako argument metodě `onEditClick`.
 
-Kompletní nový kód `NoteAdapter.kt`
+**Kompletní nový kód `NoteAdapter.kt`**
 ```
 class NoteAdapter(
     private val notes: List<Note>,
