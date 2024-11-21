@@ -934,6 +934,10 @@ private fun editNote(note: Note) {
     dialog.show()
 }
 ```
+- V `MainActivity` je nyní metoda `editNote`, která přijímá jako parametr právě tu poznámku, kterou uživatel vybral ke změně. **Tím je zajištěno, že dialog zpracovává správnou poznámku.**
+- Předané `note` obsahuje vlastnosti `title` a `content`, které se nastaví do odpovídajících polí dialogu (`EditText`). Tím je dialog vždy předvyplněn daty z poznámky, na kterou uživatel klikl.
+- Když uživatel změní data v dialogu a klikne na "Uložit", vytvoří se nová instance poznámky s upravenými daty, přičemž se použije původní `id` poznámky. To zajistí, že databáze aktualizuje právě tu poznámku, kterou uživatel editoval.
+
 **Aktualizace metody `loadNotes` pro předání metody `editNote`**
 V metodě `loadNotes` upravíme inicializaci adapteru, aby kromě mazání podporoval také editaci.
 ```
@@ -950,6 +954,7 @@ private fun loadNotes() {
     }
 }
 ```
+
 ### kontrola, zda `NoteDao.kt` obsahuje metodu pro aktualizaci dat (měla by ji obsahovat z minulé hodiny)
 ```
 @Dao
@@ -959,7 +964,14 @@ interface NoteDao {
     suspend fun update(note: Note)
 }
 ```
+Souhrn - jak funguje UPDATE
 
+**Předání správné poznámky z adapteru**
+- Kliknutí na ikonku editace v `NoteAdapter` předá příslušný objekt `Note` metodě `onEditClick`.
+**Vyplnění dat v dialogu**
+- Metoda `editNote` zobrazí dialog s daty z předané poznámky (`note.title` a `note.content`).
+**Aktualizace správné poznámky**
+- Dialog upraví data a uloží aktualizovaný objekt poznámky do databáze pomocí `noteDao.update`.
 
 ## 25) XXXXXXX
 ```
