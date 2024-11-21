@@ -840,7 +840,100 @@ override fun onCreate(savedInstanceState: Bundle?) {
     }
 ```
 
-## 24) Vytvoření Layoutu - 
+## 24) Editace poznámek
+Do souboru `NoteAdapter.kt` přidáme na příslušná místa
+```
+private val onEditClick: (Note) -> Unit    // Funkce pro editaci poznámky
 ```
 
 ```
+// Kliknutí na ikonu pro editaci
+            binding.iconEdit.setOnClickListener {
+                onEditClick(note)  // Vyvolání funkce pro editaci poznámky
+            }
+```
+
+Kompletní nový kód `NoteAdapter.kt`
+```
+class NoteAdapter(
+    private val notes: List<Note>,
+    private val onDeleteClick: (Note) -> Unit,  // Funkce pro mazání poznámky
+    private val onEditClick: (Note) -> Unit    // Funkce pro editaci poznámky
+) : RecyclerView.Adapter<NoteAdapter.NoteViewHolder>() {
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): NoteViewHolder {
+        val binding = ItemNoteBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+        return NoteViewHolder(binding)
+    }
+
+    override fun getItemCount() = notes.size
+
+    override fun onBindViewHolder(holder: NoteViewHolder, position: Int) {
+        val note = notes[position]
+        holder.bind(note)
+    }
+
+    inner class NoteViewHolder(private val binding: ItemNoteBinding) : RecyclerView.ViewHolder(binding.root) {
+
+        fun bind(note: Note) {
+            binding.noteTitle.text = note.title
+            binding.noteContentPreview.text = note.content
+
+            // Kliknutí na ikonu pro mazání
+            binding.iconDelete.setOnClickListener {
+                AlertDialog.Builder(itemView.context)
+                    .setTitle("Smazat poznámku")
+                    .setMessage("Opravdu chcete tuto poznámku smazat?")
+                    .setPositiveButton("Ano") { _, _ ->
+                        onDeleteClick(note)
+                    }
+                    .setNegativeButton("Ne", null)
+                    .show()
+            }
+
+            // Kliknutí na ikonu pro editaci
+            binding.iconEdit.setOnClickListener {
+                onEditClick(note)  // Vyvolání funkce pro editaci poznámky
+            }
+        }
+    }
+}
+```
+
+
+
+## 25) XXXXXXX
+```
+
+```
+
+## 26) XXXXXXX
+```
+
+```
+
+## 27) XXXXXXX
+```
+
+```
+
+## 28) XXXXXXX
+```
+
+```
+
+## 29) XXXXXXX
+```
+
+```
+
+## 30) XXXXXXX
+```
+
+```
+
+
+
+
+
+
