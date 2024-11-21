@@ -841,16 +841,16 @@ override fun onCreate(savedInstanceState: Bundle?) {
 ```
 
 ## 24) Editace poznámek
-Do souboru `NoteAdapter.kt` přidáme na příslušná místa
+### Do souboru `NoteAdapter.kt` přidáme na příslušná místa
 ```
 private val onEditClick: (Note) -> Unit    // Funkce pro editaci poznámky
 ```
 
 ```
 // Kliknutí na ikonu pro editaci
-            binding.iconEdit.setOnClickListener {
-                onEditClick(note)  // Vyvolání funkce pro editaci poznámky
-            }
+binding.iconEdit.setOnClickListener {
+  onEditClick(note)  // Vyvolání funkce pro editaci poznámky
+}
 ```
 
 Kompletní nový kód `NoteAdapter.kt`
@@ -900,6 +900,63 @@ class NoteAdapter(
 }
 ```
 
+### Úprava `MainActivity.kt` pro podporu editace
+Do `MainActivity.kt` přidáme metodu `editNote`, která zobrazí dialog s předvyplněnými daty existující poznámky a umožní její úpravu.
+```
+private fun editNote(note: Note) {
+    val dialogView = layoutInflater.inflate(R.layout.dialog_add_note, null)
+    val titleEditText = dialogView.findViewById<EditText>(R.id.editTextTitle)
+    val contentEditText = dialogView.findViewById<EditText>(R.id.editTextContent)
+
+    // Předvyplnění stávajících dat poznámky
+    titleEditText.setText(note.title)
+    contentEditText.setText(note.content)
+
+    val dialog = AlertDialog.Builder(this)
+        .setTitle("Upravit poznámku")
+        .setView(dialogView)
+        .setPositiveButton("Uložit") { _, _ ->
+            val updatedTitle = titleEditText.text.toString()
+            val updatedContent = contentEditText.text.toString()
+
+            // Aktualizace poznámky v databázi
+            lifecycleScope.launch {
+                val updatedNote = note.copy(title = updatedTitle, content = updatedContent)
+                database.noteDao().update(updatedNote)  // Uloží aktualizovanou poznámku
+                loadNotes()  // Načte a aktualizuje seznam poznámek
+            }
+        }
+        .setNegativeButton("Zrušit", null)
+        .create()
+
+    dialog.show()
+}
+```
+**Aktualizace metody `loadNotes` pro předání metody `editNote`**
+V metodě `loadNotes` upravíme inicializaci adapteru, aby kromě mazání podporoval také editaci.
+```
+private fun loadNotes() {
+    lifecycleScope.launch {
+        database.noteDao().getAllNotes().collect { notes ->
+            noteAdapter = NoteAdapter(
+                notes,
+                onDeleteClick = { note -> deleteNote(note) },
+                onEditClick = { note -> editNote(note) }
+            )
+            binding.recyclerView.adapter = noteAdapter
+        }
+    }
+}
+```
+### kontrola, zda `NoteDao.kt` obsahuje metodu pro aktualizaci dat (měla by ji obsahovat z minulé hodiny)
+```
+@Dao
+interface NoteDao {
+
+    @Update
+    suspend fun update(note: Note)
+}
+```
 
 
 ## 25) XXXXXXX
