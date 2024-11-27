@@ -227,6 +227,25 @@ class NoteAdapter(
 }
 ```
 
+#### Úprava vytvoření `NoteAdapter` v `MainActivity.kt`
+- nyní ještě poslední krok a to úprava funkce `loadNotes`
+- Při inicializaci `NoteAdapter` v `MainActivity` se předá `lifecycleScope` a `database`:  
+```
+private fun loadNotes() {
+    lifecycleScope.launch {
+        database.noteDao().getAllNotes().collect { notes ->
+            noteAdapter = NoteAdapter(
+                notes = notes,
+                onDeleteClick = { note -> deleteNote(note) },
+                onEditClick = { note -> editNote(note) },
+                lifecycleScope = lifecycleScope,  // Předáváme lifecycleScope
+                database = database  // Předáváme databázi
+            )
+            binding.recyclerView.adapter = noteAdapter
+        }
+    }
+}
+```
 
 ## 26) Možnost vymazat všechny záznamy ve všech tabulkách - jen pro účely testování a ladění
 ### Úprava `MainActivity.kt` 
