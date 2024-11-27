@@ -290,6 +290,7 @@ suspend fun deleteAllCategories()
 ### Úprava funkce `onCreate`
 - z ní budeme funkci `clearDatabase`, když to budeme potřebovat
 - standartně ale necháme zakomentováno
+- umístíme za inicializaci databáze
 
 ```
     // Pro účely ladění: odkomentujeme jen v případě, že chceme  vymazat tabulky a resetovat ID
