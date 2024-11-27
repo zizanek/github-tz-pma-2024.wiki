@@ -275,12 +275,14 @@ private fun resetAutoIncrement(tableName: String) {
 ```
 ### Úprava `NoteDao.kt`
 ```
+// Vymaže všechny záznamy z tabulky
 @Query("DELETE FROM note_table")
 suspend fun deleteAllNotes()
 ```
 
 ### Úprava `CategoryDao.kt`
 ```
+// Vymaže všechny záznamy z tabulky
 @Query("DELETE FROM category_table")
 suspend fun deleteAllCategories()
 ```
