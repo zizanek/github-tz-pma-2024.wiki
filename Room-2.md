@@ -21,11 +21,20 @@
         android:spinnerMode="dropdown" />
 ```
 
+### Úprava `CategoryDao.kt`
+přidáme funkci `getAllCategories`, která vyhledá kategorii podle názvu
+
+```
+    // Najde kategorii podle jejího názvu
+    @Query("SELECT * FROM category_table WHERE name = :name LIMIT 1")
+    suspend fun getCategoryByName(name: String): Category?
+```
+
+
 ### Úprava `MainActivity.kt` pro načítání kategorií
 Logika pro načtení kategorií z databáze do Spinneru a jejich přiřazení k poznámce.
 
-Nová verze funkce `showAddNoteDialog`
-
+**Nová verze funkce `showAddNoteDialog`**
 ```
 private fun showAddNoteDialog() {
     val dialogView = layoutInflater.inflate(R.layout.dialog_add_note, null)
@@ -64,6 +73,9 @@ private fun showAddNoteDialog() {
     dialog.show()
 }
 ```
+**Nová verze funkce `addNoteToDatabase`**
+
+
 
 ## 26) XXXXXXX
 ```
