@@ -22,9 +22,47 @@
 ```
 
 ### Úprava `MainActivity.kt` pro načítání kategorií
+Logika pro načtení kategorií z databáze do Spinneru a jejich přiřazení k poznámce.
+
+Nová verze funkce `showAddNoteDialog`
 
 ```
+private fun showAddNoteDialog() {
+    val dialogView = layoutInflater.inflate(R.layout.dialog_add_note, null)
+    val titleEditText = dialogView.findViewById<EditText>(R.id.editTextTitle)
+    val contentEditText = dialogView.findViewById<EditText>(R.id.editTextContent)
+    val spinnerCategory = dialogView.findViewById<Spinner>(R.id.spinnerCategory)
 
+    // Načtení kategorií z databáze a jejich zobrazení ve Spinneru
+    lifecycleScope.launch {
+        val categories = database.categoryDao().getAllCategories().first()  // Načteme kategorie
+        val categoryNames = categories.map { it.name }  // Převedeme na seznam názvů kategorií
+        val adapter = ArrayAdapter(this@MainActivity, android.R.layout.simple_spinner_item, categoryNames)
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        spinnerCategory.adapter = adapter
+    }
+
+    val dialog = AlertDialog.Builder(this)
+        .setTitle("Přidat poznámku")
+        .setView(dialogView)
+        .setPositiveButton("Přidat") { _, _ ->
+            val title = titleEditText.text.toString()
+            val content = contentEditText.text.toString()
+            val selectedCategory = spinnerCategory.selectedItem.toString()  // Získáme vybranou kategorii
+
+            // Najdeme ID vybrané kategorie
+            lifecycleScope.launch {
+                val category = database.categoryDao().getCategoryByName(selectedCategory)
+                if (category != null) {
+                    addNoteToDatabase(title, content, category.id)
+                }
+            }
+        }
+        .setNegativeButton("Zrušit", null)
+        .create()
+
+    dialog.show()
+}
 ```
 
 ## 26) XXXXXXX
