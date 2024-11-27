@@ -34,7 +34,7 @@ přidáme funkci `getAllCategories`, která vyhledá kategorii podle názvu
 ### Úprava `MainActivity.kt` pro načítání kategorií
 Logika pro načtení kategorií z databáze do Spinneru a jejich přiřazení k poznámce.
 
-**Nová verze funkce `showAddNoteDialog`**
+#### Nová verze funkce `showAddNoteDialog`
 ```
 private fun showAddNoteDialog() {
     val dialogView = layoutInflater.inflate(R.layout.dialog_add_note, null)
@@ -73,7 +73,7 @@ private fun showAddNoteDialog() {
     dialog.show()
 }
 ```
-**Nová verze funkce `addNoteToDatabase`**
+#### Nová verze funkce `addNoteToDatabase`
 
 
 
