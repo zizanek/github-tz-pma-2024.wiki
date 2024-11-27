@@ -74,6 +74,8 @@ private fun showAddNoteDialog() {
 }
 ```
 #### Nová verze funkce `addNoteToDatabase`
+- musí se zde samozřejmě projevit to, že chceme k poznámce uložit i kategorii
+
 ```
 private fun addNoteToDatabase(title: String, content: String, categoryId: Int) {
     lifecycleScope.launch {
@@ -87,7 +89,66 @@ private fun addNoteToDatabase(title: String, content: String, categoryId: Int) {
 #### Načtení kategorií do databáze
 do třídy `MainActivity.kt` přidáme ještě metodu `insertDefaultCategories`, která přidá do tabulky výchozí kategorie, pokud tam ještě nejsou...
 ```
+    private fun insertDefaultCategories() {
+        lifecycleScope.launch {
+            val defaultCategories = listOf(
+                "Osobní",
+                "Práce",
+                "Nápady"
+            )
 
+            for (categoryName in defaultCategories) {
+                val existingCategory = database.categoryDao().getCategoryByName(categoryName)
+                if (existingCategory == null) {
+                    // Kategorie s tímto názvem neexistuje, vložíme ji
+                    database.categoryDao().insert(Category(name = categoryName))
+                }
+            }
+        }
+    }
+```
+
+### Úprava v zobrazování poznámek
+- `NoteAdapter.kt` a  `item_note.xml`
+
+#### `item_note.xml`
+- nový `TextView` pro zobrazení názvu kategorie
+```
+<TextView
+    android:id="@+id/note_category"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:text="Kategorie"
+    android:textColor="@color/secondaryTextColor"
+    android:textSize="12sp"
+    android:layout_marginTop="4dp" />
+```
+
+#### `NoteAdapter.kt`
+- úprava funkce `bind`, aby načetl název kategorie z databáze
+
+**konstruktory**
+```
+private val lifecycleScope: LifecycleCoroutineScope,  // Přidán lifecycleScope
+private val database: NoteHubDatabase  // Přidána instance databáze
+```
+
+**úprava uvnitř funkce `bind`**
+```
+            // Ověření, zda categoryId není null
+            val categoryId = note.categoryId
+            if (categoryId != null) {
+                lifecycleScope.launch {
+                    val category = database.categoryDao().getCategoryById(categoryId)
+                    if (category != null) {
+                        binding.noteCategory.text = category.name  // Zobrazíme název kategorie
+                    } else {
+                        binding.noteCategory.text = "Neznámá kategorie"
+                    }
+                }
+            } else {
+                binding.noteCategory.text = "Bez kategorie"  // Pokud není přiřazena žádná kategorie
+            }
 ```
 
 
