@@ -21,7 +21,7 @@
         android:spinnerMode="dropdown" />
 ```
 
-
+### Úprava `MainActivity.kt` pro načítání kategorií
 
 ```
 
