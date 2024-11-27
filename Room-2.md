@@ -74,13 +74,71 @@ private fun showAddNoteDialog() {
 }
 ```
 #### Nová verze funkce `addNoteToDatabase`
+```
+private fun addNoteToDatabase(title: String, content: String, categoryId: Int) {
+    lifecycleScope.launch {
+        val newNote = Note(title = title, content = content, categoryId = categoryId)
+        database.noteDao().insert(newNote)  // Vloží poznámku do databáze
+        loadNotes()  // Aktualizuje seznam poznámek
+    }
+}
+```
 
-
-
-## 26) XXXXXXX
+#### Načtení kategorií do databáze
+do třídy `MainActivity.kt` přidáme ještě metodu `insertDefaultCategories`, která přidá do tabulky výchozí kategorie, pokud tam ještě nejsou...
 ```
 
 ```
+
+
+## 26) Možnost vymazat všechny záznamy ve všech tabulkách - jen pro účely testování a ladění
+### Úprava `MainActivity.kt` 
+- přidáme funkci `clearDatabase` a `resetAutoIncrement` 
+
+```
+private fun clearDatabase() {
+    lifecycleScope.launch {
+        // Smazání všech poznámek
+        database.noteDao().deleteAllNotes()
+
+        // Smazání všech kategorií
+        database.categoryDao().deleteAllCategories()
+
+        // Resetování auto-increment hodnoty
+        resetAutoIncrement("note_table")
+        resetAutoIncrement("category_table")
+    }
+}
+
+private fun resetAutoIncrement(tableName: String) {
+    lifecycleScope.launch {
+        database.openHelper.writableDatabase.execSQL("DELETE FROM sqlite_sequence WHERE name = '$tableName'")
+    }
+}
+
+```
+### Úprava `NoteDao.kt`
+```
+@Query("DELETE FROM note_table")
+suspend fun deleteAllNotes()
+```
+
+### Úprava `CategoryDao.kt`
+```
+@Query("DELETE FROM category_table")
+suspend fun deleteAllCategories()
+```
+
+### Úprava funkce `onCreate`
+- z ní budeme funkci `clearDatabase`, když to budeme potřebovat
+- standartně ale necháme zakomentováno
+
+```
+    // Pro účely ladění: odkomentujeme jen v případě, že chceme  vymazat tabulky a resetovat ID
+    // clearDatabase()
+
+```
+
 
 ## 27) XXXXXXX
 ```
