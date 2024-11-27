@@ -126,6 +126,7 @@ do třídy `MainActivity.kt` přidáme ještě metodu `insertDefaultCategories`,
 
 #### `NoteAdapter.kt`
 - úprava funkce `bind`, aby se k poznámce načetl název kategorie z databáze
+- `lifecycleScope` je kotlinová korutinová scope (scope = oblast působnosti, rozsah působnosti) připojená k životnímu cyklu **Activity** nebo **Fragmentu** v Android aplikaci. Je poskytována knihovnou **AndroidX Lifecycle** a umožňuje bezpečně spouštět korutiny vázané na životní cyklus konkrétního komponenty.
 
 **konstruktory**
 ```
@@ -226,6 +227,13 @@ class NoteAdapter(
     }
 }
 ```
+Poznámka: **Proč se pro zobrazování kategorie použil tento přístup???**
+-  Jde o práci s asynchronními operacemi
+  - Načítání kategorie podle `categoryId` z databáze (Room) je asynchronní operace, protože Room funguje na pozadí.
+  - Korutiny (`lifecycleScope.launch`) umožňují spouštět asynchronní operace bez blokování hlavního (UI) vlákna.
+  - Bez korutin nebo jiného asynchronního přístupu by aplikace mohla zamrznout, pokud by byla databáze příliš pomalá.
+
+
 
 #### Úprava vytvoření `NoteAdapter` v `MainActivity.kt`
 - nyní ještě poslední krok a to úprava funkce `loadNotes`
