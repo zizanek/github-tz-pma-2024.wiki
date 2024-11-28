@@ -1,6 +1,9 @@
 ## 27) Filtrování a řazení poznámek 
 
-Chceme řadit poznámky podle názvu a kategorie.
+Chceme:
+- Filtrace podle kategorie
+- Řazení podle názvu vzestupně a sestupně
+- Řazení podle ID vzestupně a sestupně....
 
 ### Úprava hlavního layoutu `activity_main.xml`
 - Přidáme do layoutu **Spinner** (pro výběr kategorie) a tlačítka (nebo jiný mechanismus) pro řazení.
