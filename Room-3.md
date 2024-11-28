@@ -113,8 +113,39 @@ private var currentCategory: String = "Vše" // Aktuálně vybraná kategorie
 ```
 
 #### Upravíme funkci `loadNotes`
+- nový aktuální kód funkce `loadNotes`
 ```
+ private fun loadNotes() {
+        lifecycleScope.launch {
+            var notes = if (currentCategory == "Vše") {
+                database.noteDao().getAllNotes().first()
+            } else {
+                val category = database.categoryDao().getCategoryByName(currentCategory)
+                if (category != null) {
+                    database.noteDao().getNotesByCategoryId(category.id).first()
+                } else {
+                    emptyList()
+                }
+            }
 
+            // Aplikujeme řazení podle názvu
+            if (isNameAscending) {
+                notes = notes.sortedWith(compareBy { it.title?.lowercase() ?: "" }) // Ignorujeme velká/malá písmena
+            } else {
+                notes = notes.sortedWith(compareByDescending { it.title?.lowercase() ?: "" })
+            }
+
+            // Aktualizace RecyclerView
+            noteAdapter = NoteAdapter(
+                notes = notes,
+                onDeleteClick = { note -> deleteNote(note) },
+                onEditClick = { note -> editNote(note) },
+                lifecycleScope = lifecycleScope,
+                database = database
+            )
+            binding.recyclerView.adapter = noteAdapter
+        }
+    }
 ```
 
 
