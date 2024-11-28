@@ -3,7 +3,7 @@
 Chceme:
 - Filtrace podle kategorie
 - Řazení podle názvu vzestupně a sestupně
-- Řazení podle ID vzestupně a sestupně....
+
 
 ### Úprava hlavního layoutu `activity_main.xml`
 - Přidáme do layoutu **Spinner** (pro výběr kategorie) a tlačítka (nebo jiný mechanismus) pro řazení.
@@ -35,16 +35,6 @@ Kompletní nový kód `activity_main.xml`
         android:layout_marginTop="16dp"
         android:text="Řadit podle názvu" />
 
-    <!-- Tlačítko pro řazení podle ID -->
-    <Button
-        android:id="@+id/btnSortById"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_toEndOf="@id/btnSortByName"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="16dp"
-        android:text="Řadit podle ID" />
-
     <!-- RecyclerView pro seznam poznámek -->
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/recyclerView"
@@ -72,22 +62,67 @@ Kompletní nový kód `activity_main.xml`
 ### Logika pro filtrování a řazení `MainActivity.kt`
 
 #### proměnné pro sledování aktuálního stavu řazení
+- přidáme jako proměnné na úrovni třídy `MainActivity` (tzn. přímo pod deklaraci zmíněné třídy)
+ 
 ```
-private var isNameAscending = true
-private var isIdAscending = true
-private var currentCategory: String = "Vše"
-```
-
-
-###
-```
-
+// Přidání proměnných pro filtrování a řazení
+private var isNameAscending = true // Pro sledování stavu řazení podle názvu
+private var currentCategory: String = "Vše" // Aktuálně vybraná kategorie
 ```
 
 
-###
+#### Přidáme následující nové funkce `setupUI`, `setupFilterSpinner`, `setupSortButtons`
+```
+    private fun setupUI() {
+        setupFilterSpinner()
+        setupSortButtons()
+    }
+
+    private fun setupFilterSpinner() {
+        lifecycleScope.launch {
+            val categories = database.categoryDao().getAllCategories().first()
+            val categoryNames = categories.map { it.name }.toMutableList()
+            categoryNames.add(0, "Vše") // Přidáme možnost "Vše"
+
+            val adapter = ArrayAdapter(this@MainActivity, android.R.layout.simple_spinner_item, categoryNames)
+            adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+            binding.spinnerFilterCategory.adapter = adapter
+
+            // Nastavení OnItemSelectedListener
+            binding.spinnerFilterCategory.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+                override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
+                    currentCategory = categoryNames[position]
+                    loadNotes() // Načte poznámky podle vybrané kategorie
+                }
+
+                override fun onNothingSelected(parent: AdapterView<*>?) {
+                    // Není třeba nic dělat, když není nic vybráno
+                }
+            }
+        }
+    }
+
+    private fun setupSortButtons() {
+        binding.btnSortByName.setOnClickListener {
+            isNameAscending = !isNameAscending
+            loadNotes()
+        }
+    }
+
+
 ```
 
+#### Upravíme funkci `loadNotes`
+```
+
+```
+
+
+### Úprava `NoteDao.kt`
+- Do `NoteDao` přidáme metodu pro filtrování podle kategorie
+```
+@Query("SELECT * FROM note_table WHERE categoryId = :categoryId")
+fun getNotesByCategoryId(categoryId: Int): Flow<List<Note>>
 ```
 
 
