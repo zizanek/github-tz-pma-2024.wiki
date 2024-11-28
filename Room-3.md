@@ -163,17 +163,3 @@ fun getNotesByCategoryId(categoryId: Int): Flow<List<Note>>
 ```
 
 
-## 28) XXXXXXX
-```
-
-```
-
-## 29) XXXXXXX
-```
-
-```
-
-## 30) XXXXXXX
-```
-
-```
