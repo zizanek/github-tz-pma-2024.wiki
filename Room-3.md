@@ -148,6 +148,12 @@ private var currentCategory: String = "Vše" // Aktuálně vybraná kategorie
     }
 ```
 
+#### úprava metody `onCreate`
+```
+  // Nastavení uživatelského rozhraní (filtry, řazení atd.)
+  setupUI()
+```
+
 
 ### Úprava `NoteDao.kt`
 - Do `NoteDao` přidáme metodu pro filtrování podle kategorie
