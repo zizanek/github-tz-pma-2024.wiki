@@ -68,11 +68,27 @@ Kompletní nový kód `activity_main.xml`
 </RelativeLayout>
 ```
 
+
+### Logika pro filtrování a řazení `MainActivity.kt`
+
+#### proměnné pro sledování aktuálního stavu řazení
+```
+private var isNameAscending = true
+private var isIdAscending = true
+private var currentCategory: String = "Vše"
+```
+
+
+###
 ```
 
 ```
 
 
+###
+```
+
+```
 
 
 ## 28) XXXXXXX
