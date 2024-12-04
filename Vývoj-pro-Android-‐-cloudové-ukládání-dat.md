@@ -10,6 +10,10 @@ Odkazy:
 ## Firestore
 Firestore, platforma známá také jako **Cloud Firestore**, je modernější cloudová **NoSQL databáze**. Je nabízena jako součást Firebase. Nabízí lepší podporu pro strukturovaná data, dotazování a škálování. Firestore umožňuje ukládání dat **ve formě kolekcí a dokumentů**, přičemž poskytuje offline podporu, transakce a flexibilní možnosti dotazování, což je výhodné při vytváření komplexnějších aplikací.
 
+
+### Tutoriály:
+https://www.youtube.com/watch?v=TW02hwhBvo4
+
 **Firestore**, je jednou z technologií v rámci platformy Firebase. Jde o databázovou službu, která je modernější a pokročilejší variantou Firebase Realtime Database.
 
 Platforma **Cloud Firestore** je vhodná pro složitější aplikace, které potřebují nejen synchronizaci, ale také pokročilé dotazování, flexibilnější strukturu dat (kolekce a dokumenty) a podporu offline režimu. Umožňuje také transakce a dávkové operace, což je užitečné pro správu více souvisejících úkolů.
