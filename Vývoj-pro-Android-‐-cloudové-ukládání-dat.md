@@ -18,5 +18,7 @@ https://www.youtube.com/watch?v=TW02hwhBvo4
 
 Platforma **Cloud Firestore** je vhodná pro složitější aplikace, které potřebují nejen synchronizaci, ale také pokročilé dotazování, flexibilnější strukturu dat (kolekce a dokumenty) a podporu offline režimu. Umožňuje také transakce a dávkové operace, což je užitečné pro správu více souvisejících úkolů.
 
+https://console.firebase.google.com/
+
 Odkazy:
 - https://firebase.google.com/docs/firestore
