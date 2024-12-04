@@ -1,3 +1,20 @@
+## 04) Gradle
+```
+compileSdk = 35
+```
+
+```
+
+```
+
+```
+
+```
+
+```
+
+```
+
 ## 01) Vytvoření hlavního layoutu `activity_main.xml`
 ```
 <?xml version="1.0" encoding="utf-8"?>
@@ -34,7 +51,71 @@
 </androidx.constraintlayout.widget.ConstraintLayout>
 ```
 
-## 02) XXXXXXX
+## 02) Vytvoření layoutu `item_task.xml`
+- klikneme pravým tlačítkem na složku res/layout
+- zvolíme `New > Layout resource file`
+- pojmenujeme soubor `item_task`
+- klikneme na `OK`
+
+```
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:padding="8dp">
+
+    <!-- TextView for task name -->
+    <TextView
+        android:id="@+id/tvTaskName"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="8dp"
+        android:text="Task Name"
+        android:textSize="16sp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@+id/cbTaskCompleted" />
+
+    <!-- Checkbox for marking task as completed -->
+    <CheckBox
+        android:id="@+id/cbTaskCompleted"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Completed"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
+```
+
+## 03) XXXX `XXXX`
+- XXXX
+
+```
+
+```
+
+## 04) XXXX `XXXX`
+- XXXX
+
+```
+
+```
+
+## 05) XXXX `XXXX`
+- XXXX
+
+```
+
+```
+
+## 06) XXXX `XXXX`
+- XXXX
+
 ```
 
 ```
