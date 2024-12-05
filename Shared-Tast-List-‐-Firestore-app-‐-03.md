@@ -1,4 +1,4 @@
-## 07) XXXXx 
+## 07) Přidání Firebase do projektu: 
 - XXXX
 
 ```
