@@ -1,5 +1,5 @@
 ## 07) Přidání Firebase do projektu: 
-- XXXX
+- https://console.firebase.google.com/
 
 ```
 
