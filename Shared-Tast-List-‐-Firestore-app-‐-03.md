@@ -61,6 +61,8 @@ dependencies {
 }
 ```
 
+#### Nyní je nutné provést Gradle synchronizaci.
+
 ## 09) XXXXx 
 - XXXX
 
