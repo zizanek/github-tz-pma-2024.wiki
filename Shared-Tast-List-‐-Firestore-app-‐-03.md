@@ -170,29 +170,29 @@ loadTasksFromFirestore()
 
 
 #### Aktualizace úkolů v reálném čase
-- Přidáme funkci `loadTasksFromFirestore`
+- Přidáme funkci `listenToTaskUpdates`
 
 ```
-private fun loadTasksFromFirestore() {
-    firestore.collection("tasks").get()
-        .addOnSuccessListener { result ->
-            tasks.clear()
-            for (document in result) {
-                val task = document.toObject(Task::class.java)
-                tasks.add(task)
-            }
-            taskAdapter.notifyDataSetChanged()
-            println("Tasks loaded from Firestore")
+private fun listenToTaskUpdates() {
+    firestore.collection("tasks").addSnapshotListener { snapshots, e ->
+        if (e != null) {
+            println("Listen failed: ${e.message}")
+            return@addSnapshotListener
         }
-        .addOnFailureListener { e ->
-            println("Error loading tasks: ${e.message}")
+
+        tasks.clear()
+        for (document in snapshots!!) {
+            val task = document.toObject(Task::class.java)
+            tasks.add(task)
         }
+        taskAdapter.notifyDataSetChanged()
+    }
 }
 ```
 
-- do funkce `onCreate` přidáme volání funkce `loadTasksFromFirestore`
+- do funkce `onCreate` přidáme volání funkce `listenToTaskUpdates`
 ```
-loadTasksFromFirestore()
+listenToTaskUpdates()
 ```
 
 ## 12) XXXXx 
