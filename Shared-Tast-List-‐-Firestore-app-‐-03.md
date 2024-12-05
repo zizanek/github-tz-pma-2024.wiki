@@ -154,15 +154,13 @@ private fun loadTasksFromFirestore() {
 }
 
 ```
-
-- xxx
+- ve funkci `onCreate` provedeme tyto změny
 ```
+// Simulace načtení dat
+// loadTasks()
 
-```
-
-- xxx
-```
-
+// Načtení úkolů z firestore db
+loadTasksFromFirestore()
 ```
 
 
