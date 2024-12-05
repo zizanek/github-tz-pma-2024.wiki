@@ -19,6 +19,10 @@
 - SHA-1 Key: Zatím můžeme přeskočit (vyžaduje se pro autentizaci).
 - Potvrdíme kliknutím na **Register app**
 
+### Stažení JSON souboru
+- Po dokončení nastavení stáhneme soubor `google-services.json`.
+- Tento soubor umístíme do složky `app/` v našem projektu.
+
 ## 08) XXXXx 
 - XXX
 
