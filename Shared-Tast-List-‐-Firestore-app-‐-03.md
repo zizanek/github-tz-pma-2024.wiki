@@ -14,6 +14,7 @@
 - Vybereme Android.
 - Zadejte název balíčku vaší aplikace (např. `com.example.myapp015asharedtasklist`).
   - Najdeme jej v souboru `AndroidManifest.xml` nebo v nastavení projektu.
+  - Musí být přesně stejný jako v aplikaci, včetně části com.example nebo jiného prefiksu. Je to klíčový identifikátor aplikace, který Firebase využívá pro správné propojení.
 
 ## 08) XXXXx 
 - XXX
