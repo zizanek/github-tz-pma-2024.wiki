@@ -1,18 +1,22 @@
 ## 07) Přidání Firebase do projektu: 
+
+### Vytvoření projektu
 - https://console.firebase.google.com/
-- přidáme nový projekt
-- zadáme jeho název např. **SharedTaskList** (pozn: já použiji **SharedTaskListPriprava**)
-- zadáním názvu se nám vytvoří se nám také **project ID** - to případně můžeme upravit
+- Přidáme nový projekt.
+- Zadáme jeho název např. **SharedTaskList** (pozn: já použiji **SharedTaskListPriprava**).
+- Zadáním názvu se nám vytvoří se nám také **project ID** - to případně můžeme upravit.
 
-- v dalším kroku můžeme přidat možnosti Google Analytics - pro naše účely je v podstatě jedno, zda to necháme nebo ne
-- pokračujeme až k tlačítku **Create project** - projekt se následně chvíli připravuje
+- V dalším kroku můžeme přidat možnosti Google Analytics - pro naše účely je v podstatě jedno, zda to necháme nebo ne.
+- Pokračujeme až k tlačítku **Create project** - projekt se následně chvíli připravuje.
 
-```
-
-```
+### Přidání aplikace do projektu
+- Jakmile je projekt vytvořený, klikneme na ikonku **Add App** (Přidat aplikaci).
+- Vybereme Android.
+- Zadejte název balíčku vaší aplikace (např. `com.example.myapp015asharedtasklist`).
+  - Najdeme jej v souboru `AndroidManifest.xml` nebo v nastavení projektu.
 
 ## 08) XXXXx 
-- XXXX
+- XXX
 
 ```
 
