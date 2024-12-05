@@ -95,12 +95,76 @@ println("Firebase initialized successfully")
 
 ```
 
-## 11) XXXXx 
-- XXXX
+## 11) Úpravy kódu pro Firestore 
+- Do `MainActivity` přidáme inicializaci Firestore:
+
+```
+import com.google.firebase.firestore.FirebaseFirestore
+
+private lateinit var firestore: FirebaseFirestore
+```
+
+- ve funkci `onCreate` inicializujeme Firestore
+```
+firestore = FirebaseFirestore.getInstance()
+```
+
+- **ukládání úkolů do Firestore**
+- upravená funkce `addTask`
+```
+private fun addTask(name: String) {
+    val newTask = Task(
+        id = firestore.collection("tasks").document().id, // Vygenerujeme ID
+        name = name,
+        isCompleted = false,
+        assignedTo = ""
+    )
+
+    // Uložíme úkol do Firestore
+    firestore.collection("tasks").document(newTask.id).set(newTask)
+        .addOnSuccessListener {
+            tasks.add(newTask)
+            taskAdapter.notifyItemInserted(tasks.size - 1)
+            println("Task added to Firestore: $name")
+        }
+        .addOnFailureListener { e ->
+            println("Error adding task: ${e.message}")
+        }
+}
 
 ```
 
+- **Načítání úkolů z Firestore**
+- přidáme funkci `loadTasksFromFirestore` a použijeme ji místo funkce `loadTasks`
 ```
+private fun loadTasksFromFirestore() {
+    firestore.collection("tasks").get()
+        .addOnSuccessListener { result ->
+            tasks.clear()
+            for (document in result) {
+                val task = document.toObject(Task::class.java)
+                tasks.add(task)
+            }
+            taskAdapter.notifyDataSetChanged()
+            println("Tasks loaded from Firestore")
+        }
+        .addOnFailureListener { e ->
+            println("Error loading tasks: ${e.message}")
+        }
+}
+
+```
+
+- xxx
+```
+
+```
+
+- xxx
+```
+
+```
+
 
 ## 12) XXXXx 
 - XXXX
