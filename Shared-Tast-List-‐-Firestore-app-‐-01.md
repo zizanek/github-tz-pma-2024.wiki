@@ -58,7 +58,6 @@ compileSdk = 35
 - klikneme na `OK`
 
 ```
-<?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -66,7 +65,7 @@ compileSdk = 35
     android:layout_height="wrap_content"
     android:padding="8dp">
 
-    <!-- TextView for task name -->
+    <!-- Název úkolu -->
     <TextView
         android:id="@+id/tvTaskName"
         android:layout_width="0dp"
@@ -76,10 +75,10 @@ compileSdk = 35
         android:textSize="16sp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toStartOf="@+id/cbTaskCompleted" />
+        app:layout_constraintBottom_toBottomOf="@id/cbTaskCompleted"
+        app:layout_constraintEnd_toStartOf="@id/cbTaskCompleted" />
 
-    <!-- Checkbox for marking task as completed -->
+    <!-- Checkbox -->
     <CheckBox
         android:id="@+id/cbTaskCompleted"
         android:layout_width="wrap_content"
@@ -87,35 +86,140 @@ compileSdk = 35
         android:text="Completed"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintBottom_toBottomOf="parent" />
+        app:layout_constraintBottom_toTopOf="@id/tvAssignedTo" />
+
+    <!-- Jméno/přezdívka -->
+    <TextView
+        android:id="@+id/tvAssignedTo"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Assigned to: None"
+        android:textSize="14sp"
+        android:layout_marginTop="4dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/cbTaskCompleted" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
 ```
 
-## 03) XXXX `XXXX`
-- XXXX
+## 03) Vytvoření datového modelu `Task`
+- zde vytvoříme datovou strukturu pro úkoly
 
 ```
-
+data class Task(
+    val id: String, // Identifikátor úkolu (pro Firestore)
+    var name: String, // Název úkolu
+    var isCompleted: Boolean = false, // Stav dokončení
+    var assignedTo: String = "" // Kdo si úkol vzal
+)
 ```
 
-## 04) XXXX `XXXX`
-- XXXX
+## 04) Vytvoření třídy `TaskAdapter`
+- vytvoříme a nastavíme **RecyclerView adaptér**, který zobrazí naše úkoly v seznamu. 
 
 ```
+package com.example.myapp015asharedtasklist
 
+import android.view.LayoutInflater
+import android.view.ViewGroup
+import androidx.recyclerview.widget.RecyclerView
+import com.example.myapp015asharedtasklist.databinding.ItemTaskBinding
+
+class TaskAdapter(
+    private val tasks: List<Task>, // Seznam úkolů
+    private val onTaskChecked: (Task) -> Unit // Callback pro změnu stavu úkolu
+) : RecyclerView.Adapter<TaskAdapter.TaskViewHolder>() {
+
+    inner class TaskViewHolder(private val binding: ItemTaskBinding) : RecyclerView.ViewHolder(binding.root) {
+        fun bind(task: Task) {
+            binding.tvTaskName.text = task.name
+            binding.cbTaskCompleted.isChecked = task.isCompleted
+            binding.tvAssignedTo.text = if (task.assignedTo.isNotEmpty()) {
+                "Assigned to: ${task.assignedTo}"
+            } else {
+                "Assigned to: None"
+            }
+
+            binding.cbTaskCompleted.setOnCheckedChangeListener { _, isChecked ->
+                task.isCompleted = isChecked
+                onTaskChecked(task)
+            }
+
+            // Logika pro zarezervování úkolu
+            binding.root.setOnClickListener {
+                if (task.assignedTo.isEmpty()) {
+                    task.assignedTo = "YourName" // Zatím hardcoded, později to bude dynamické
+                    binding.tvAssignedTo.text = "Assigned to: ${task.assignedTo}"
+                    onTaskChecked(task)
+                }
+            }
+        }
+    }
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): TaskViewHolder {
+        val binding = ItemTaskBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+        return TaskViewHolder(binding)
+    }
+
+    override fun onBindViewHolder(holder: TaskViewHolder, position: Int) {
+        holder.bind(tasks[position])
+    }
+
+    override fun getItemCount(): Int = tasks.size
+}
 ```
 
-## 05) XXXX `XXXX`
-- XXXX
+## 05) Úprava `MainActivity.kt`
+- upravíme hlavní kód
+- přidáme funkce `loadTasks` a `updateTask`
+
+- aktuální verze kódu v `MainActivity.kt`
 
 ```
+package com.example.myapp015asharedtasklist
 
+import android.os.Bundle
+import androidx.activity.enableEdgeToEdge
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
+import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.myapp015asharedtasklist.databinding.ActivityMainBinding
+
+class MainActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityMainBinding
+    private val tasks = mutableListOf<Task>() // Lokální seznam úkolů
+    private lateinit var taskAdapter: TaskAdapter
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        binding = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+
+        // Inicializace RecyclerView
+        taskAdapter = TaskAdapter(tasks) { task ->
+            updateTask(task) // Callback pro změnu úkolu
+        }
+        binding.recyclerViewTasks.layoutManager = LinearLayoutManager(this)
+        binding.recyclerViewTasks.adapter = taskAdapter
+
+        // Simulace načtení dat
+        loadTasks()
+    }
+
+    private fun loadTasks() {
+        tasks.add(Task("1", "Buy groceries", isCompleted = false, assignedTo = "Alice"))
+        tasks.add(Task("2", "Clean the house", isCompleted = false, assignedTo = ""))
+        tasks.add(Task("3", "Prepare presentation", isCompleted = true, assignedTo = "Bob"))
+        taskAdapter.notifyDataSetChanged()
+    }
+
+    private fun updateTask(task: Task) {
+        // Tady později napojíme Firestore update
+        println("Task updated: ${task.name}, completed: ${task.isCompleted}")
+    }
+}
 ```
 
-## 06) XXXX `XXXX`
-- XXXX
-
-```
-
-```
