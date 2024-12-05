@@ -109,7 +109,7 @@ private lateinit var firestore: FirebaseFirestore
 firestore = FirebaseFirestore.getInstance()
 ```
 
-- **ukládání úkolů do Firestore**
+#### ukládání úkolů do Firestore
 - upravená funkce `addTask`
 ```
 private fun addTask(name: String) {
@@ -134,7 +134,7 @@ private fun addTask(name: String) {
 
 ```
 
-- **Načítání úkolů z Firestore**
+#### Načítání úkolů z Firestore
 - přidáme funkci `loadTasksFromFirestore` a použijeme ji místo funkce `loadTasks`
 ```
 private fun loadTasksFromFirestore() {
