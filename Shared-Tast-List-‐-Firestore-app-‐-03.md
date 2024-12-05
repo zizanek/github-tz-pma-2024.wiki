@@ -134,6 +134,8 @@ private fun addTask(name: String) {
 
 ```
 
+
+
 #### Načítání úkolů z Firestore
 - přidáme funkci `loadTasksFromFirestore` a použijeme ji místo funkce `loadTasks`
 ```
@@ -163,6 +165,8 @@ private fun loadTasksFromFirestore() {
 loadTasksFromFirestore()
 ```
 
+### !!! Aplikace by nyní po startu měla načítat data z Firestore kolekce, ale místo toho padá
+- zkuste zjistit proč ???
 
 ## 12) XXXXx 
 - XXXX
