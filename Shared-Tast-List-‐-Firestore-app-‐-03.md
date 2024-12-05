@@ -78,8 +78,18 @@ println("Firebase initialized successfully")
 ```
 
 
-## 10) XXXXx 
-- XXXX
+## 10) Vytvoření kolekce ve Firestore 
+- Otevřeme Firebase Console (https://console.firebase.google.com/)
+- Vybereme svůj projekt.
+- Povolíme Firestore
+  - Na levém panelu klikneme na **Build > Firestore Database**
+  - Klikneme na **Create Database** a vybereme **Start** in test mode (testovací režim, povolené čtení i zápis).
+
+- **Vytvoříme kolekci**
+  - Klikneme na **Start Collection** (Začít kolekci).
+  - Zadáme název kolekce, například **tasks**.
+  - Přidáme ukázkový dokument s libovolnými daty (např. name: "Test Task", assignedTo: "", isCompleted: false).
+  - Klikneme na Save.
 
 ```
 
