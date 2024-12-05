@@ -63,9 +63,7 @@ dependencies {
 
 #### Nyní je nutné provést Gradle synchronizaci.
 
-## 09) Firestore inicializace 
-- Firestore je jednou ze služeb nadřazené platformy Firebase
-
+## 09) Firebase inicializace 
 - ještě jednou otevřeme `build.gradle` na úrovni modulu (app) a přidáme:
 ```
 implementation (platform("com.google.firebase:firebase-firestore"))  // Firestore SDK
@@ -81,6 +79,41 @@ println("Firebase initialized successfully")
 
 
 ## 10) XXXXx 
+- XXXX
+
+```
+
+```
+
+## 11) XXXXx 
+- XXXX
+
+```
+
+```
+
+## 12) XXXXx 
+- XXXX
+
+```
+
+```
+
+## 13) XXXXx 
+- XXXX
+
+```
+
+```
+
+## 14) XXXXx 
+- XXXX
+
+```
+
+```
+
+## 15) XXXXx 
 - XXXX
 
 ```
