@@ -23,8 +23,21 @@
 - Po dokončení nastavení stáhneme soubor `google-services.json`.
 - Tento soubor umístíme do složky `app/` v našem projektu.
 
-## 08) XXXXx 
-- XXX
+## 08) Přidání Firebase SDK do našeho Android projektu 
+
+- Otevřeme `build.gradle` na úrovni projektu.
+- do sekce `plugins` přidáme
+
+```
+// Add the dependency for the Google services Gradle plugin
+id("com.google.gms.google-services") version "4.4.2" apply false
+
+```
+
+
+```
+
+```
 
 ```
 
