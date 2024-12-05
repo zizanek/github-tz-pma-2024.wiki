@@ -33,10 +33,10 @@
 id("com.google.gms.google-services") version "4.4.2" apply false
 
 ```
-- Otevřeme build.gradle na úrovni modulu (app) a přidáme:
+- Otevřeme `build.gradle` na úrovni modulu (app) a přidáme:
 ```
 plugins {
-  id("com.android.application")
+  //id("com.android.application")
 
   // Add the Google services Gradle plugin
   id("com.google.gms.google-services")
@@ -63,12 +63,22 @@ dependencies {
 
 #### Nyní je nutné provést Gradle synchronizaci.
 
-## 09) XXXXx 
-- XXXX
+## 09) Firestore inicializace 
+- Firestore je jednou ze služeb nadřazené platformy Firebase
 
+- ještě jednou otevřeme `build.gradle` na úrovni modulu (app) a přidáme:
+```
+implementation (platform("com.google.firebase:firebase-firestore"))  // Firestore SDK
 ```
 
+- Vyzkoušíme, zda je Firebase připravená
+- do `MainActivity` do funkce `onCreate` přidáme (vypíše se to do LogCat)
 ```
+// Inicializace Firebase
+        FirebaseApp.initializeApp(this)
+        println("Firebase initialized successfully")
+```
+
 
 ## 10) XXXXx 
 - XXXX
