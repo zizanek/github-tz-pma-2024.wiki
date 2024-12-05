@@ -75,8 +75,8 @@ implementation (platform("com.google.firebase:firebase-firestore"))  // Firestor
 - do `MainActivity` do funkce `onCreate` přidáme (vypíše se to do LogCat)
 ```
 // Inicializace Firebase
-        FirebaseApp.initializeApp(this)
-        println("Firebase initialized successfully")
+FirebaseApp.initializeApp(this)
+println("Firebase initialized successfully")
 ```
 
 
