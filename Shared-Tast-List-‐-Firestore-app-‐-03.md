@@ -83,7 +83,7 @@ println("Firebase initialized successfully")
 - Vybereme svůj projekt.
 - Povolíme Firestore
   - Na levém panelu klikneme na **Build > Firestore Database**
-  - Klikneme na **Create Database** a vybereme **Start** in test mode (testovací režim, povolené čtení i zápis).
+  - Klikneme na **Create Database** a vybereme **Start in test mode** (testovací režim, povolené čtení i zápis).
 
 - **Vytvoříme kolekci**
   - Klikneme na **Start Collection** (Začít kolekci).
