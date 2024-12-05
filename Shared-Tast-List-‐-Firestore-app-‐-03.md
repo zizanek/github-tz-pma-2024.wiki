@@ -168,6 +168,33 @@ loadTasksFromFirestore()
 ### !!! Aplikace by nyní po startu měla načítat data z Firestore kolekce, ale místo toho padá
 - zkuste zjistit proč ???
 
+
+#### Aktualizace úkolů v reálném čase
+- Přidáme funkci `loadTasksFromFirestore`
+
+```
+private fun loadTasksFromFirestore() {
+    firestore.collection("tasks").get()
+        .addOnSuccessListener { result ->
+            tasks.clear()
+            for (document in result) {
+                val task = document.toObject(Task::class.java)
+                tasks.add(task)
+            }
+            taskAdapter.notifyDataSetChanged()
+            println("Tasks loaded from Firestore")
+        }
+        .addOnFailureListener { e ->
+            println("Error loading tasks: ${e.message}")
+        }
+}
+```
+
+- do funkce `onCreate` přidáme volání funkce `loadTasksFromFirestore`
+```
+loadTasksFromFirestore()
+```
+
 ## 12) XXXXx 
 - XXXX
 
